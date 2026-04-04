@@ -1,0 +1,14 @@
+{
+  "id": "openclaw-audit-recorder",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "rootDir": {
+        "type": "string",
+        "description": "Audit event output directory"
+      }
+    }
+  }
+}

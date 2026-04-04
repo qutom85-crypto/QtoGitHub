@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.openclaw.agenttimeline</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/ABSOLUTE/PATH/TO/QtoGitHub/scripts/openclaw_timeline_launchd.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/ABSOLUTE/PATH/TO/QtoGitHub</string>
+  <key>StandardOutPath</key>
+  <string>/Users/macintosh/Library/Logs/OpenClawTimeline/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/macintosh/Library/Logs/OpenClawTimeline/launchd.err.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OPENCLAW_TIMELINE_START_DELAY</key>
+    <string>60</string>
+    <key>PYTHONUNBUFFERED</key>
+    <string>1</string>
+  </dict>
+</dict>
+</plist>

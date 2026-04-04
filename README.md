@@ -1,32 +1,51 @@
 # QtoGitHub
 
-Bootstrap repository for Codex GitHub plugin testing.
+OpenClaw timeline viewer and audit recorder workspace.
 
-## Purpose
+## What It Includes
 
-This repository is a minimal sandbox for validating GitHub-oriented Codex flows:
+- `openclaw_agent_timeline.py`: local HTTP viewer for timeline, sessions, accounts, alerts, and diagnostics
+- `openclaw-audit-recorder/`: OpenClaw plugin that writes normalized audit events to JSONL
+- `scripts/`: launchd helper scripts for starting and stopping the viewer
+- `launchd/`: sample LaunchAgent plist
+- `audit_events/`: local JSONL drop directory for audit event ingestion
 
-- branch creation
-- pull request inspection
-- review handling
-- repository governance defaults
+## Main Capabilities
+
+- ingest OpenClaw audit events, transcripts, gateway logs, commands logs, and config state
+- cache normalized events in SQLite for fast querying
+- render HTML and JSON views for accounts, sessions, agents, alerts, and diagnostics
+- record OpenClaw hook events into daily JSONL files
+
+## Local Run
+
+Run the timeline viewer from the repository root:
+
+```bash
+python3 openclaw_agent_timeline.py
+```
+
+To point the viewer at the local audit event directory explicitly:
+
+```bash
+python3 openclaw_agent_timeline.py --audit-event-glob './audit_events/*.jsonl'
+```
+
+## Plugin
+
+The audit recorder plugin lives in `openclaw-audit-recorder/`.
+
+It writes normalized events to:
+
+```text
+./audit_events/YYYY-MM-DD.jsonl
+```
 
 ## Repository Baseline
 
-The repository includes:
+This repository also includes:
 
 - community health files
 - issue and pull request templates
-- code ownership configuration
-- basic editor and ignore rules
-
-## Working Agreement
-
-- use short-lived branches for changes
-- open pull requests against `main`
-- keep pull requests small and reviewable
-- prefer squash merges for a clean history
-
-## Current Status
-
-This branch exists to create and update a draft PR for plugin testing.
+- repository automation and markdown linting
+- Dependabot for GitHub Actions updates

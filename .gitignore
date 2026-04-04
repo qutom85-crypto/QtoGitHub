@@ -3,3 +3,11 @@
 .vscode/
 *.swp
 *.swo
+__pycache__/
+*.pyc
+node_modules/
+audit_events/*.jsonl
+!audit_events/.gitkeep
+*.db
+*.db-shm
+*.db-wal

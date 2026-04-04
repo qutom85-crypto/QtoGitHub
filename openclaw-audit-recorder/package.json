@@ -1,0 +1,19 @@
+{
+  "name": "openclaw-audit-recorder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal OpenClaw audit event JSONL recorder",
+  "main": "index.js",
+  "type": "commonjs",
+  "files": [
+    "index.js",
+    "plugin.mjs",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./plugin.mjs"
+    ]
+  }
+}
