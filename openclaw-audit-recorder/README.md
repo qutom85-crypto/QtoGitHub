@@ -3,10 +3,12 @@
 最小的 Gateway 审计事件落盘器。
 
 它只做一件事：
+
 - 把 Gateway / hook 侧事件归一化成 JSONL
 - 逐行追加到 `./audit_events/YYYY-MM-DD.jsonl`
 
 它不做：
+
 - 页面
 - sqlite
 - 配置自动修复
@@ -29,6 +31,7 @@
 ## 事件类型
 
 支持这些审计事件名：
+
 - `message:received`
 - `message:transcribed`
 - `message:preprocessed`
@@ -39,6 +42,7 @@
 ## 输出字段
 
 每条 JSONL 记录至少包含：
+
 - `ts`
 - `source`，固定为 `audit_event`
 - `event_type`
@@ -100,6 +104,7 @@ module.exports = createAuditHooks(writer);
 ```
 
 如果你的 OpenClaw hook 入口不是这种命名，只要把对应事件回调接到下面这些方法即可：
+
 - `onMessageReceived`
 - `onMessageTranscribed`
 - `onMessagePreprocessed`
