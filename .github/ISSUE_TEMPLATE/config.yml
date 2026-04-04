@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue
+    url: https://github.com/qutom85-crypto/QtoGitHub/security/policy
+    about: Report sensitive security concerns privately.
